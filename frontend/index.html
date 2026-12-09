@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Fun Facts Generator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            width: 100%;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .fact-box {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 25px;
+            border-radius: 10px;
+            min-height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        #fact {
+            color: #1e293b;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 17px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #status {
+            margin-top: 18px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>☁️ Cloud Fun Facts</h1>
+
+        <p class="subtitle">
+            Discover amazing facts about cloud computing!
+        </p>
+
+        <div class="fact-box">
+            <p id="fact">
+                Click the button below to generate your first fun fact!
+            </p>
+        </div>
+
+        <button id="generateBtn" onclick="generateFact()">
+            ✨ Generate Fun Fact
+        </button>
+
+        <p id="status"></p>
+
+        <div class="footer">
+            Powered by AWS Lambda & DynamoDB
+        </div>
+
+    </div>
+
+    <script>
+
+        // Replace this with your API Gateway URL
+        const API_URL = "https://dwz8dl7hbl.execute-api.eu-north-1.amazonaws.com/funfact";
+
+        
+async function generateFact() {
+
+    const button = document.getElementById("generateBtn");
+    const factElement = document.getElementById("fact");
+    const status = document.getElementById("status");
+
+    button.disabled = true;
+    button.innerText = "Generating...";
+    status.innerText = "Fetching a random fact from AWS...";
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        // Read API Gateway response
+        const result = await response.json();
+
+        // Support both Lambda proxy response formats
+        let data;
+
+        if (result.body !== undefined) {
+            data = typeof result.body === "string"
+                ? JSON.parse(result.body)
+                : result.body;
+        } else {
+            data = result;
+        }
+
+        console.log("API Response:", result);
+        console.log("Fact Data:", data);
+
+        if (!data || !data.fact) {
+            throw new Error("Fact property not found in API response");
+        }
+
+        // Display fact
+        factElement.innerText = data.fact;
+
+        status.innerText = "✨ Here is your cloud fact!";
+
+    } catch (error) {
+
+        console.error("Error:", error);
+
+        factElement.innerText =
+            "Unable to generate a fact. Please try again.";
+
+        status.innerText = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.innerText = "✨ Generate Fun Fact";
+
+    }
+}
+
+    </script>
+
+</body>
+</html>
