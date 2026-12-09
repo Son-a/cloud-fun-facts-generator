@@ -86,23 +86,19 @@ This separated application data from backend application logic.
 
 ### 1. AWS Lambda
 
-![Lambda Function](screenshots/lambda-function.png)
+![Lambda Function](screenshots/lambda_function.png)
 
 ### 2. DynamoDB Table
 
-![DynamoDB Table](screenshots/dynamodb-table.png)
+![DynamoDB Table](screenshots/Dynamodb_table.png)
 
 ### 3. API Gateway
 
-![API Gateway](screenshots/api-gateway.png)
-
-### 4. AWS Amplify Deployment
-
-![Amplify Deployment](screenshots/amplify-deployment.png)
+![API Gateway](screenshots/api_gateway.png)
 
 ### 5. Application Demo
 
-![Application Demo](screenshots/application-demo.png)
+![Application Demo](screenshots/frontend_demo.png)
 
 ## 📂 Project Structure
 
